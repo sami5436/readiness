@@ -1,0 +1,56 @@
+# Overview
+
+Start here. This page explains the whole project in plain words. The other files in this folder go deeper on one topic each.
+
+## The problem
+
+A squadron has 40 aircraft and one maintenance officer. The officer needs to know which aircraft can fly today, which parts cause the most lost time, and which failures keep coming back.
+
+The answers exist, but they are spread over five sources that disagree with each other. One system calls an aircraft `RD-117`. Another calls it `117`. A third uses its serial number. One mechanic writes `hyd pump` and another writes `Hydraulic Pmp`, and they mean the same part.
+
+## What the project does
+
+1. It reads every source.
+2. It cleans the values, such as dates in five formats.
+3. It works out which records talk about the same aircraft or the same part.
+4. It stores the result in one database with clear relationships.
+5. It reports what it could not match, so nobody trusts a number more than they should.
+
+Later milestones put a web app and a question box on top of that database.
+
+## How data moves
+
+```mermaid
+flowchart LR
+    files["5 source files"] --> raw["Raw tables<br/>exact copy"]
+    raw --> clean["Clean values<br/>dates, IDs, numbers"]
+    clean --> match["Match names<br/>to real aircraft and parts"]
+    match --> model["Final tables"]
+    match --> queue["Unresolved list<br/>for a human"]
+```
+
+## The five sources
+
+| Source | Real or generated | What it holds |
+| --- | --- | --- |
+| FAA Service Difficulty Reports | Real, public | Part failures reported by US airlines |
+| `fleet_roster.csv` | Generated | The 40 aircraft |
+| `work_orders.csv` | Generated | Repairs and inspections |
+| `parts_inventory.csv` | Generated | Parts on the shelf |
+| `flight_log.csv` | Generated | Every flight and its hours |
+
+The squadron is fictional. The FAA reports describe real airline aircraft, so the project never links them to the squadron's aircraft.
+
+## Status
+
+| Milestone | What it adds | State |
+| --- | --- | --- |
+| M1 | Data pipeline and database | In progress |
+| M2 | Web app: status board, aircraft pages, assigning parts | Not started |
+| M3 | Question box that answers from the data, with a scored test set | Not started |
+| M4 | One-command setup, deployment, demo video | Not started |
+
+## Read next
+
+- [tools.md](tools.md) explains each technical tool and why it is here.
+- [synthetic-data.md](synthetic-data.md) explains how the fake squadron is made.
