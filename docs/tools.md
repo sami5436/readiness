@@ -30,6 +30,32 @@ The pipeline uses it last, after exact matching fails, because a similarity scor
 
 **Why not an AI model?** A score is fast, free and gives the same result every time. You can also explain it to a customer.
 
+## FastAPI
+
+Turns Python functions into web addresses. The type hints on each function define what it accepts and returns, and FastAPI rejects anything else.
+
+**Why not Flask?** Flask is older and smaller, but you would write the input checks and the documentation by hand.
+
+## React and TypeScript
+
+React builds the screen from small functions called components. When the data changes, React works out which parts of the screen to update.
+
+TypeScript is JavaScript with types that are checked before the code runs. A wrong field name fails the build instead of showing a blank on screen.
+
+## React Query
+
+Fetches data from the API and keeps one copy that every page shares. After someone issues a part, it refreshes that copy, so the board, the aircraft page and the downtime page all agree.
+
+## Vite
+
+Runs the web app while you work on it and updates the page when you save a file. It also builds the small, final version for the internet.
+
+**Why not Next.js?** Next.js can also run a server, but this project already has one in Python. Vite does less, so there is less to explain.
+
+## openapi-typescript
+
+Reads the API's description and writes the matching TypeScript types. `make types` runs it, and CI fails if the two are out of step.
+
 ## pytest
 
 Runs the tests. A test calls a piece of code with a known input and checks the output.

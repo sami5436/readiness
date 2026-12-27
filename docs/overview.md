@@ -16,7 +16,7 @@ The answers exist, but they are spread over five sources that disagree with each
 4. It stores the result in one database with clear relationships.
 5. It reports what it could not match, so nobody trusts a number more than they should.
 
-Later milestones put a web app and a question box on top of that database.
+A web app sits on top of that database. A question box comes next.
 
 ## How data moves
 
@@ -46,7 +46,7 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 | Milestone | What it adds | State |
 | --- | --- | --- |
 | M1 | Data pipeline and database | Done |
-| M2 | Web app: status board, aircraft pages, assigning parts | Not started |
+| M2 | Web app: status board, aircraft pages, downtime, issuing parts | Done |
 | M3 | Question box that answers from the data, with a scored test set | Not started |
 | M4 | One-command setup, deployment, demo video | Not started |
 
@@ -56,6 +56,7 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 - [pipeline.md](pipeline.md) explains each pipeline step in order.
 - [data-model.md](data-model.md) explains the final tables and how they connect.
 - [api.md](api.md) explains how the web app reads and changes data.
+- [web-app.md](web-app.md) explains the pages and why they look the way they do.
 - [cleaning.md](cleaning.md) explains how messy values become usable ones.
 - [matching.md](matching.md) explains how different names are matched to one real part.
 - [synthetic-data.md](synthetic-data.md) explains how the fake squadron is made.
