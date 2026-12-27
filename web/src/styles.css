@@ -1,0 +1,763 @@
+/* The look comes from aircraft maintenance forms: ruled lines, printed labels, red pencil marks.
+   Green is the primer painted inside aircraft. B612 was designed for cockpit screens. */
+
+:root {
+  color-scheme: light;
+  --primer: #47583f;
+  --primer-dark: #35432f;
+  --primer-pale: #dfe5d8;
+  --sheet: #fbfcf9;
+  --ink: #1d221b;
+  --ink-quiet: #5a6355;
+  --rule: #b9c2b1;
+  --rule-strong: #1d221b;
+  --red: #c4261d;
+  --amber: #a65f00;
+  --mono: 'B612 Mono', ui-monospace, monospace;
+  font-family: 'B612', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--sheet);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--primer);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primer);
+  outline-offset: 2px;
+}
+
+.skip,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip:focus {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 8px 16px;
+  background: var(--sheet);
+  z-index: 1;
+}
+
+/* Page frame */
+
+.placard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0 32px;
+  padding: 0 max(20px, calc(50vw - 560px));
+  background: var(--primer);
+  color: #fff;
+}
+
+.placard a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.placard :focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.placard nav {
+  display: flex;
+}
+
+.placard nav a {
+  padding: 0 16px;
+}
+
+.placard nav a:hover {
+  background: var(--primer-dark);
+}
+
+.placard nav a.active {
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.as-of {
+  margin-left: auto;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 0.87rem;
+}
+
+main,
+footer {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main {
+  min-height: 75vh;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 64px;
+  padding-block: 20px 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.87rem;
+  color: var(--ink-quiet);
+}
+
+section {
+  margin-top: 44px;
+}
+
+h2 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule-strong);
+  font-size: 1.07rem;
+}
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin: 40px 0 20px;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.lede {
+  max-width: 68ch;
+  margin-top: 8px;
+  color: var(--ink-quiet);
+}
+
+section > p:not(.lede, .empty) {
+  max-width: 68ch;
+  margin-top: 12px;
+}
+
+.quiet {
+  color: var(--ink-quiet);
+  font-size: 0.87rem;
+}
+
+.empty,
+.loading {
+  padding: 16px 0;
+  color: var(--ink-quiet);
+}
+
+/* Controls */
+
+button,
+select {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  background: var(--primer);
+  border-color: var(--primer);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primer-dark);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.plain {
+  background: none;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+button.plain:hover {
+  background: var(--primer-pale);
+}
+
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Status marks */
+
+.mark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+}
+
+.mark rect {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.mark path {
+  stroke-width: 3;
+}
+
+.mark.down path {
+  stroke: var(--red);
+}
+
+.mark.degraded path {
+  stroke: var(--amber);
+}
+
+/* Ramp */
+
+.ramp ol {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.ramp li a {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 0 6px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.87rem;
+  text-decoration: none;
+}
+
+.ramp li a:hover {
+  background: var(--primer-pale);
+}
+
+.ramp .mark {
+  width: 28px;
+  height: 28px;
+}
+
+.ramp figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 12px;
+  font-size: 0.93rem;
+}
+
+.ramp figcaption span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ramp figcaption .mark {
+  width: 18px;
+  height: 18px;
+}
+
+.notice {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--amber);
+}
+
+/* Open work */
+
+.problem-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tail {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 10px;
+  min-height: 40px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 130px;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 12px 0;
+}
+
+.order + .order {
+  border-top: 1px dashed var(--rule);
+}
+
+section > .order:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.order-title::first-letter {
+  text-transform: uppercase;
+}
+
+.stage.out-of-stock,
+.stage.part-not-identified {
+  color: var(--amber);
+}
+
+.stage.ready-to-install {
+  font-weight: 700;
+}
+
+.order-action {
+  text-align: right;
+}
+
+.problem {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+/* Dialog */
+
+dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 24px;
+  border: 2px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(29 34 27 / 0.55);
+}
+
+dialog h2 {
+  padding: 0;
+  border: 0;
+}
+
+fieldset {
+  margin-top: 20px;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+fieldset label {
+  display: grid;
+  grid-template-columns: 20px 80px 60px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+fieldset input {
+  accent-color: var(--primer);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 10px 16px 6px 0;
+  font-size: 0.87rem;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-quiet);
+}
+
+td {
+  padding: 9px 16px 9px 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* B612 Mono sets wide gaps around commas and points, so numbers use the regular face. */
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.number + td:not(.number, .bar-cell),
+.number + th:not(.number, .bar-cell) {
+  padding-left: 32px;
+}
+
+td:last-child,
+th:last-child {
+  padding-right: 0;
+}
+
+td a,
+td mark {
+  white-space: nowrap;
+}
+
+tfoot td {
+  color: var(--ink-quiet);
+}
+
+mark {
+  padding: 2px 6px;
+  background: none;
+  border: 1px solid var(--amber);
+  font-family: var(--mono);
+  color: var(--amber);
+}
+
+/* Charts */
+
+.choices {
+  display: inline-flex;
+  margin: 16px 0 8px;
+}
+
+.choices button {
+  background: none;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.choices button + button {
+  border-left: 0;
+}
+
+.choices button:hover {
+  background: var(--primer-pale);
+}
+
+.choices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.bar-cell {
+  width: 42%;
+}
+
+.bar {
+  height: 14px;
+  min-width: 2px;
+  background: var(--primer);
+  border-radius: 0 3px 3px 0;
+}
+
+/* An unidentified part is a gap in the data, so its bar is hatched, not solid. */
+.unknown .bar {
+  background: repeating-linear-gradient(135deg, var(--ink-quiet) 0 2px, transparent 2px 6px);
+  border: 1px solid var(--ink-quiet);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  height: 180px;
+  margin-top: 16px;
+}
+
+.columns li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 4px;
+  font-size: 0.73rem;
+}
+
+.column {
+  align-self: end;
+  width: 100%;
+  max-width: 24px;
+  min-height: 1px;
+  background: var(--primer);
+  border-radius: 3px 3px 0 0;
+}
+
+.column-label {
+  color: var(--ink-quiet);
+}
+
+/* Aircraft page */
+
+.aircraft-head {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+}
+
+.aircraft-head .mark {
+  width: 44px;
+  height: 44px;
+}
+
+.aircraft-head h1 {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  border: 1px solid var(--rule-strong);
+  background: var(--rule);
+}
+
+.facts div {
+  flex: 1 1 150px;
+  padding: 8px 14px 10px;
+  background: var(--sheet);
+}
+
+.facts dt {
+  font-size: 0.8rem;
+  color: var(--ink-quiet);
+}
+
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0 48px;
+}
+
+.gauge {
+  margin-top: 16px;
+}
+
+.gauge p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.track {
+  height: 12px;
+  margin-top: 6px;
+  border: 1px solid var(--rule-strong);
+}
+
+.track div {
+  height: 100%;
+  background: var(--primer);
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.history time {
+  font-family: var(--mono);
+  font-size: 0.87rem;
+}
+
+.history + button {
+  margin-top: 16px;
+}
+
+/* Data gaps */
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.names li {
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.87rem;
+}
+
+/* Tablets and phones. Forty aircraft divide evenly into rows of ten and rows of eight. */
+
+@media (max-width: 1000px) {
+  .ramp ol {
+    grid-template-columns: repeat(10, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ramp ol {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .ramp .mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .placard {
+    gap: 0;
+    padding: 0;
+  }
+
+  .wordmark,
+  .as-of {
+    padding: 0 20px;
+  }
+
+  .placard nav {
+    order: 3;
+    width: 100%;
+    background: var(--primer-dark);
+  }
+
+  .placard nav a {
+    flex: 1;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 6px;
+  }
+
+  .headline {
+    margin-top: 28px;
+  }
+
+  .problem-row,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .order {
+    grid-template-columns: 1fr auto;
+  }
+
+  .order > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .history li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .history div {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  /* Wide tables scroll inside themselves, so the page never moves sideways. */
+  .wide {
+    display: block;
+    overflow-x: auto;
+  }
+
+  /* Keep what answers the question and drop the supporting columns. */
+  .optional {
+    display: none;
+  }
+
+  .bar-cell {
+    width: 30%;
+  }
+
+  .columns {
+    gap: 3px;
+  }
+
+  .column-value {
+    font-size: 0.65rem;
+  }
+}
