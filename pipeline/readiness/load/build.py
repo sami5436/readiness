@@ -6,6 +6,7 @@ then load the row or quarantine it with a reason. The ledger gets one entry per 
 
 import psycopg
 
+from readiness.config import AS_OF
 from readiness.load.faa import load_faa_reports
 from readiness.load.fleet import load_flights, load_roster
 from readiness.load.ledger import Ledger
@@ -17,8 +18,9 @@ def build(conn: psycopg.Connection) -> None:
     conn.execute(
         "TRUNCATE ops.aircraft, ops.part, ops.part_alias, ops.stock, ops.work_order,"
         " ops.work_order_part, ops.failure, ops.inspection, ops.flight,"
-        " quality.row_outcome, quality.entity_match RESTART IDENTITY"
+        " ops.snapshot, quality.row_outcome, quality.entity_match RESTART IDENTITY"
     )
+    conn.execute("INSERT INTO ops.snapshot (as_of) VALUES (%s)", (AS_OF,))
     ledger = Ledger()
     # Aircraft and parts come first, because every other record points at one of them.
     aircraft = load_roster(conn, ledger)
