@@ -89,7 +89,11 @@ def test_an_faa_report_cannot_point_at_our_aircraft(built):
 def test_faa_duplicates_must_agree_on_every_column(built, tmp_path):
     """Two airliners can have reports with the same words. Those are two real failures."""
     with FAA_SAMPLE.open(newline="") as file:
-        report = next(r for r in csv.DictReader(file) if FLEET_MODEL.fullmatch(r["AircraftModel"]))
+        fleet_reports = [
+            r for r in csv.DictReader(file) if FLEET_MODEL.fullmatch(r["AircraftModel"])
+        ]
+    # A day above 12 proves the date order. Without that proof the rows would be quarantined.
+    report = next(r for r in fleet_reports if int(r["DifficultyDate"][3:5]) > 12)
     reports = [
         report,
         report | {"OperatorControlNumber": "FILED-TWICE"},
