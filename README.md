@@ -22,3 +22,7 @@ So the officer cannot quickly answer basic questions:
 Today, each answer takes hours of copying between spreadsheets, and two people can
 reach two different answers. Readiness joins the sources into one model that the
 officer can query, and it reports what it could not match instead of hiding it.
+
+## Documentation
+
+Read [docs/overview.md](docs/overview.md) first. It links to a detailed page for each part of the system.
