@@ -56,6 +56,18 @@ Runs the web app while you work on it and updates the page when you save a file.
 
 Reads the API's description and writes the matching TypeScript types. `make types` runs it, and CI fails if the two are out of step.
 
+## Playwright
+
+Opens a real browser and clicks through the app. It found a crash that the type checks and the build both missed.
+
+## Neon
+
+Hosts the Postgres database for the live site. It is ordinary Postgres, so the pipeline runs against it without changes. It sleeps when nobody is using it, so the first visit after a quiet spell can take a little longer.
+
+## Vercel
+
+Hosts the web app and the API at one address. A feature called Services, which is in beta, builds the two parts separately and releases them together.
+
 ## pytest
 
 Runs the tests. A test calls a piece of code with a known input and checks the output.

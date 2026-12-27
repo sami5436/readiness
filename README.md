@@ -2,6 +2,12 @@
 
 A fleet maintenance and readiness platform for a fictional aviation squadron.
 
+**Try it: [readiness-eosin.vercel.app](https://readiness-eosin.vercel.app)**
+
+![A part is issued to a grounded aircraft, the repair is finished, and the count of mission capable aircraft goes from 26 to 27](docs/media/m2-tour.gif)
+
+[Watch it as a video](docs/media/m2-tour.mp4)
+
 ## The customer problem
 
 A maintenance officer runs a squadron of 40 aircraft. The data they need lives in
@@ -25,7 +31,7 @@ officer can query, and it reports what it could not match instead of hiding it.
 
 ## Status
 
-Milestones 1 and 2 of 4 are done: the data pipeline, the database, the API and the web app. The question box comes next.
+Milestones 1 and 2 of 4 are done: the data pipeline, the database, the API and the web app, all live. The question box comes next.
 
 ## Architecture
 
@@ -134,6 +140,8 @@ To use another database, set `DATABASE_URL`.
 - **Unresolved beats wrong.** The matcher leaves a name unresolved when two parts are plausible. A wrong match orders the wrong part and nobody notices.
 - **Rules and spelling scores, not a language model, for matching.** They are free, give the same answer every time, and can be explained to the customer. The cost is that slang such as `lube pump` needs a person to map it once.
 - **Rebuild everything on each run.** It takes a few seconds and cannot drift. It would not suit a source with millions of rows a day.
+- **One shared demo, no logins.** Anyone with the link can issue a part, and anyone can reset the demo. The API's database login can read the squadron's records but cannot change them. A real deployment needs accounts and a record of who did what.
+- **Vercel Services is in beta.** It deploys the web app and the Python API together at one address. If it changes, each part can move to its own project.
 - **Generated squadron data.** Real squadron records are not public. Generating them gave me an answer key, but it makes the scores kinder than real life.
 - **NTSB data left out.** It covers accidents, not maintenance, so it does not help answer the officer's three questions.
 
