@@ -16,7 +16,7 @@ This step copies each source file into a table in the `raw` schema. Every column
 
 ### The FAA file
 
-`python -m readiness download` fetches the 2025 Service Difficulty Reports from the [FAA download page](https://www.faa.gov/av-info/download_SDR). The file has 67,655 reports and 76 columns. The pipeline loads every report and keeps the 8 columns the model uses.
+`python -m readiness download` fetches the 2025 Service Difficulty Reports from the [FAA download page](https://www.faa.gov/av-info/download_SDR). The file has 67,655 reports and 76 columns. The pipeline loads every report and keeps the 8 columns the model uses, plus a fingerprint (a hash) of the whole row for finding duplicates.
 
 The code records a checksum of the file. If the FAA corrects old reports, the download still works and prints a warning that the counts may differ from the README.
 
@@ -25,3 +25,16 @@ The file is 33 MB, so it is not in git. Tests use `data/faa/sample-2025.csv`, wh
 ### Migrations
 
 Database tables are defined in numbered SQL files under `db/migrations/`. The `schema_migrations` table remembers which files have run, so each one runs once.
+
+## Step 2: build
+
+Folder: `load/`. This step rebuilds every final table from the raw ones. `build.py` lists the order, and each source has its own path through the same four stages:
+
+1. Clean every row. See [cleaning.md](cleaning.md).
+2. Remove duplicates.
+3. Match names to real aircraft and parts. See [matching.md](matching.md).
+4. Load the row, or quarantine it with a reason.
+
+Aircraft and parts load first, because every other record points at one of them. See [data-model.md](data-model.md) for the tables.
+
+**A limit for M2.** This step empties the final tables and fills them again. Once the web app lets people change data, those changes will need a home that a rebuild does not erase.
