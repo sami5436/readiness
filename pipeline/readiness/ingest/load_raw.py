@@ -1,6 +1,7 @@
 """Copy source files into the raw tables."""
 
 import csv
+import hashlib
 from pathlib import Path
 
 import psycopg
@@ -23,7 +24,10 @@ def ingest_all(conn: psycopg.Connection, faa_file: Path) -> dict[str, int]:
 def ingest(conn: psycopg.Connection, source: Source, path: Path) -> int:
     """Replace the raw table's contents with the file's rows."""
     table = sql.Identifier("raw", source.name)
-    columns = sql.SQL(", ").join(map(sql.Identifier, ["row_number", *source.columns.values()]))
+    names = ["row_number", *source.columns.values()]
+    if source.fingerprint_except:
+        names.append("fingerprint")
+    columns = sql.SQL(", ").join(map(sql.Identifier, names))
     conn.execute(sql.SQL("TRUNCATE {}").format(table))
 
     # "utf-8-sig" also accepts plain UTF-8. The FAA file starts with a byte order mark.
@@ -37,5 +41,13 @@ def ingest(conn: psycopg.Connection, source: Source, path: Path) -> int:
         copy_sql = sql.SQL("COPY {} ({}) FROM STDIN").format(table, columns)
         with conn.cursor() as cursor, cursor.copy(copy_sql) as copy:
             for row_number, row in enumerate(reader, start=1):
-                copy.write_row([row_number, *(row[title] for title in source.columns)])
+                values = [row_number, *(row[title] for title in source.columns)]
+                if source.fingerprint_except:
+                    values.append(_fingerprint(row, source.fingerprint_except))
+                copy.write_row(values)
     return row_number
+
+
+def _fingerprint(row: dict[str, str], ignored: frozenset[str]) -> str:
+    compared = [value.strip() for title, value in row.items() if title not in ignored]
+    return hashlib.sha256("\x1f".join(compared).encode()).hexdigest()

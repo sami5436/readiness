@@ -88,6 +88,7 @@ class FaaReport:
     part_text: str
     condition: str | None
     description: str
+    fingerprint: str
 
 
 def clean_roster_entry(row_number: int, row: RawRow, order: SlashOrder | None) -> RosterEntry:
@@ -158,4 +159,5 @@ def clean_faa_report(row_number: int, row: RawRow, order: SlashOrder | None) -> 
         part_text=row["part_name"].strip(),
         condition=parse_condition(row["part_condition"]),
         description=row["discrepancy"].strip(),
+        fingerprint=row["fingerprint"],
     )
