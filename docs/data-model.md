@@ -59,3 +59,31 @@ Every source row gets exactly one entry in `quality.row_outcome`:
 | Out of scope | An FAA report about a different aircraft type |
 
 `quality.unresolved` lists the names nobody could match, most common first.
+
+## What people do in the app
+
+The pipeline empties and refills the `ops` tables on every run. Anything a person does in the app is stored separately, in the `app` schema, so a run never erases it.
+
+| Table | What one row means |
+| --- | --- |
+| `app.part_issue` | Someone took parts from a bin for a work order |
+| `app.repair_completion` | Someone marked a repair as finished |
+
+Views combine the two sides into the current picture:
+
+- `app.stock` is the counted stock minus the parts issued since.
+- `app.open_work_order` lists open jobs and what each one is waiting for.
+- `app.inspection_due` gives the flight hours left before each inspection.
+- `app.aircraft_status` gives each aircraft one status.
+
+## How an aircraft gets its status
+
+The worst problem decides.
+
+| Status | When |
+| --- | --- |
+| Down | It has an open NMC work order, or an inspection is overdue |
+| Degraded | It has an open PMC work order |
+| Mission capable | Neither |
+
+Status is calculated each time it is read. Nothing stores it, so it cannot disagree with the work orders.
