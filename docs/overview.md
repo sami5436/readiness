@@ -54,4 +54,5 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 
 - [tools.md](tools.md) explains each technical tool and why it is here.
 - [pipeline.md](pipeline.md) explains each pipeline step in order.
+- [cleaning.md](cleaning.md) explains how messy values become usable ones.
 - [synthetic-data.md](synthetic-data.md) explains how the fake squadron is made.
