@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readiness-api"
+version = "0.1.0"
+description = "REST API between the Readiness web app and Postgres"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.169,<0.170",
+    "psycopg[binary]>=3.3,<4",
+]
+
+[project.optional-dependencies]
+dev = ["httpx2", "mypy>=2.5,<3", "pytest>=9.2,<10", "ruff>=0.17,<0.18", "uvicorn>=0.58,<0.59"]
+
+[tool.setuptools.packages.find]
+include = ["readiness_api*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+packages = ["readiness_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
