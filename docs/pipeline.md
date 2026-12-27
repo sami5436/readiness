@@ -1,10 +1,10 @@
 # The pipeline, step by step
 
-Each step has its own folder under `pipeline/readiness/`.
+`python -m readiness run` runs all three steps. Each step has its own folder under `pipeline/readiness/`.
 
 ## Step 1: ingest
 
-Folder: `ingest/`. Command: `python -m readiness ingest`.
+Folder: `ingest/`.
 
 This step copies each source file into a table in the `raw` schema. Every column is stored as text, exactly as it appears in the file, plus the row number.
 
@@ -38,3 +38,11 @@ Folder: `load/`. This step rebuilds every final table from the raw ones. `build.
 Aircraft and parts load first, because every other record points at one of them. See [data-model.md](data-model.md) for the tables.
 
 **A limit for M2.** This step empties the final tables and fills them again. Once the web app lets people change data, those changes will need a home that a rebuild does not erase.
+
+## Step 3: report
+
+Folder: `report/`. This step counts what happened to every row, scores the matches against the answer key, and writes the results to `docs/data-quality.json` and the README.
+
+It is the only step that reads the answer key. It runs after the build, so the key cannot influence the results it scores.
+
+The report ends with two gaps. An open repair on an unknown aircraft, or flight hours that belong to nobody, could make an aircraft look healthier than it is. The app must show these to the officer, not only the engineer.
