@@ -45,6 +45,8 @@ def issue_part(number: int, body: IssuePart, db: Database) -> OpenWorkOrder:
     if order["part_number"] is None or stock["part_number"] != order["part_number"]:
         raise HTTPException(409, f"Bin {body.bin} does not hold the part this order needs.")
     still_needed = order["quantity_needed"] - order["quantity_issued"]
+    if still_needed == 0:
+        raise HTTPException(409, "Someone already issued every part this order needs.")
     if body.quantity > still_needed:
         raise HTTPException(409, f"This order still needs {still_needed}, not {body.quantity}.")
     if body.quantity > stock["available"]:
