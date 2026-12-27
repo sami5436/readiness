@@ -10,4 +10,4 @@ check:
 	cd pipeline && $(BIN)/ruff check . && $(BIN)/ruff format --check . && $(BIN)/mypy && $(BIN)/pytest -q
 
 format:
-	cd pipeline && $(BIN)/ruff check --fix . && $(BIN)/ruff format .
+	cd pipeline && $(BIN)/ruff format . && $(BIN)/ruff check --fix .
