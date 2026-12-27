@@ -10,3 +10,5 @@ __pycache__/
 
 # Full FAA yearly files are 30 MB each. `python -m readiness download` fetches them.
 data/faa/SDR-*.csv
+
+.vercel
