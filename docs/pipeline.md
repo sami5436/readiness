@@ -37,7 +37,7 @@ Folder: `load/`. This step rebuilds every final table from the raw ones. `build.
 
 Aircraft and parts load first, because every other record points at one of them. See [data-model.md](data-model.md) for the tables.
 
-**A limit for M2.** This step empties the final tables and fills them again. Once the web app lets people change data, those changes will need a home that a rebuild does not erase.
+**Actions survive a rebuild.** What people do in the web app is stored in the separate `app` schema, which this step never touches.
 
 ## Step 3: report
 
