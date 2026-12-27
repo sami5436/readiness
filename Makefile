@@ -27,7 +27,7 @@ types:
 check: check-pipeline check-api check-web
 
 check-web:
-	cd web && pnpm lint && pnpm build
+	cd web && pnpm lint && pnpm build && pnpm test
 
 check-pipeline check-api: check-%:
 	cd $* && $(BIN)/ruff check . && $(BIN)/ruff format --check . && $(BIN)/mypy && $(BIN)/pytest -q
