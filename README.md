@@ -25,7 +25,7 @@ officer can query, and it reports what it could not match instead of hiding it.
 
 ## Status
 
-Milestone 1 of 4 is done: the data pipeline and the database. The web app, the question box and the deployment come next.
+Milestones 1 and 2 of 4 are done: the data pipeline, the database, the API and the web app. The question box comes next.
 
 ## Architecture
 
@@ -49,7 +49,9 @@ flowchart LR
     raw --> clean
     resolve --> ops
     resolve --> quality
-    ops -.-> api["API and web app<br/>M2"]
+    ops --> api["FastAPI"]
+    api <--> app[("app<br/>people's actions")]
+    api <--> web["React web app"]
     ops -.-> agent["Question box<br/>M3"]
 ```
 
@@ -112,7 +114,7 @@ The squadron flies aircraft derived from the 737, so FAA reports on the 737-700,
 
 ## Run it
 
-You need Python 3.14 and Postgres 17.
+You need Python 3.14, Postgres 17, Node 22 and pnpm.
 
 ```sh
 createdb readiness
@@ -120,6 +122,8 @@ createdb readiness_test
 make setup
 make data    # downloads the FAA file, 33 MB
 make run     # builds the database and prints the quality report
+make api     # starts the API on port 8000
+make web     # starts the web app on port 5173, in a second terminal
 make check   # lint, types and tests
 ```
 

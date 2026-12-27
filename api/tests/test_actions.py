@@ -72,6 +72,14 @@ def test_issue_refuses_an_impossible_quantity(client, order, quantity, message):
     assert message in response.json()["detail"]
 
 
+def test_issue_explains_when_someone_was_faster(client):
+    bin_name = bin_with_stock(client, LINE_ORDER)
+    issue(client, LINE_ORDER, bin_name, quantity=2)
+    response = issue(client, LINE_ORDER, bin_name)
+    assert response.status_code == 409
+    assert response.json()["detail"] == "Someone already issued every part this order needs."
+
+
 def test_issue_refuses_the_wrong_part(client):
     response = issue(client, PUMP_ORDER, bin_with_stock(client, LINE_ORDER))
     assert response.status_code == 409
