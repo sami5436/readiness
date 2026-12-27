@@ -1,0 +1,1018 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Readiness API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/fleet": {
+      "get": {
+        "summary": "Get Fleet",
+        "operationId": "get_fleet_api_fleet_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fleet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/aircraft/{tail}": {
+      "get": {
+        "summary": "Get Aircraft",
+        "operationId": "get_aircraft_api_aircraft__tail__get",
+        "parameters": [
+          {
+            "name": "tail",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tail"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AircraftDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/downtime": {
+      "get": {
+        "summary": "Get Downtime",
+        "operationId": "get_downtime_api_downtime_get",
+        "parameters": [
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "part",
+                "condition",
+                "base"
+              ],
+              "type": "string",
+              "default": "part",
+              "title": "By"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Downtime"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data-gaps": {
+      "get": {
+        "summary": "Get Data Gaps",
+        "operationId": "get_data_gaps_api_data_gaps_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataGaps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-orders/{number}/stock": {
+      "get": {
+        "summary": "Get Stock For Order",
+        "description": "List the bins that hold the part this order needs.",
+        "operationId": "get_stock_for_order_api_work_orders__number__stock_get",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StockBin"
+                  },
+                  "title": "Response Get Stock For Order Api Work Orders  Number  Stock Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-orders/{number}/parts": {
+      "post": {
+        "summary": "Issue Part",
+        "description": "Move parts from a bin to an open work order.",
+        "operationId": "issue_part_api_work_orders__number__parts_post",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssuePart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenWorkOrder"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work-orders/{number}/complete": {
+      "post": {
+        "summary": "Complete Repair",
+        "description": "Close a repair. The aircraft's status updates by itself, because status is calculated.",
+        "operationId": "complete_repair_api_work_orders__number__complete_post",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/reset": {
+      "post": {
+        "summary": "Reset Demo",
+        "description": "Undo everything people did in the app, so each demo starts from the same data.",
+        "operationId": "reset_demo_api_demo_reset_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AircraftDetail": {
+        "properties": {
+          "tail": {
+            "type": "string",
+            "title": "Tail"
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant"
+          },
+          "base": {
+            "type": "string",
+            "title": "Base"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "mission capable",
+              "degraded",
+              "down"
+            ],
+            "title": "Status"
+          },
+          "total_hours": {
+            "type": "number",
+            "title": "Total Hours"
+          },
+          "next_inspection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectionDue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "open_work_orders": {
+            "items": {
+              "$ref": "#/components/schemas/OpenWorkOrder"
+            },
+            "type": "array",
+            "title": "Open Work Orders"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "serial": {
+            "type": "string",
+            "title": "Serial"
+          },
+          "delivered_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered On"
+          },
+          "inspections": {
+            "items": {
+              "$ref": "#/components/schemas/InspectionDue"
+            },
+            "type": "array",
+            "title": "Inspections"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryEvent"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "monthly_hours": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyHours"
+            },
+            "type": "array",
+            "title": "Monthly Hours"
+          },
+          "recurring_failures": {
+            "items": {
+              "$ref": "#/components/schemas/RecurringFailure"
+            },
+            "type": "array",
+            "title": "Recurring Failures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tail",
+          "variant",
+          "base",
+          "status",
+          "total_hours",
+          "next_inspection",
+          "open_work_orders",
+          "as_of",
+          "serial",
+          "delivered_on",
+          "inspections",
+          "history",
+          "monthly_hours",
+          "recurring_failures"
+        ],
+        "title": "AircraftDetail"
+      },
+      "AircraftSummary": {
+        "properties": {
+          "tail": {
+            "type": "string",
+            "title": "Tail"
+          },
+          "variant": {
+            "type": "string",
+            "title": "Variant"
+          },
+          "base": {
+            "type": "string",
+            "title": "Base"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "mission capable",
+              "degraded",
+              "down"
+            ],
+            "title": "Status"
+          },
+          "total_hours": {
+            "type": "number",
+            "title": "Total Hours"
+          },
+          "next_inspection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InspectionDue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "open_work_orders": {
+            "items": {
+              "$ref": "#/components/schemas/OpenWorkOrder"
+            },
+            "type": "array",
+            "title": "Open Work Orders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tail",
+          "variant",
+          "base",
+          "status",
+          "total_hours",
+          "next_inspection",
+          "open_work_orders"
+        ],
+        "title": "AircraftSummary"
+      },
+      "DataGaps": {
+        "properties": {
+          "unplaced_open_work_orders": {
+            "items": {
+              "$ref": "#/components/schemas/UnplacedWorkOrder"
+            },
+            "type": "array",
+            "title": "Unplaced Open Work Orders"
+          },
+          "unplaced_flights": {
+            "type": "integer",
+            "title": "Unplaced Flights"
+          },
+          "unplaced_flight_hours": {
+            "type": "number",
+            "title": "Unplaced Flight Hours"
+          },
+          "loaded_flight_hours": {
+            "type": "number",
+            "title": "Loaded Flight Hours"
+          },
+          "unresolved_part_names": {
+            "items": {
+              "$ref": "#/components/schemas/UnresolvedName"
+            },
+            "type": "array",
+            "title": "Unresolved Part Names"
+          },
+          "estimated_downtime_orders": {
+            "type": "integer",
+            "title": "Estimated Downtime Orders"
+          },
+          "unknown_downtime_orders": {
+            "type": "integer",
+            "title": "Unknown Downtime Orders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unplaced_open_work_orders",
+          "unplaced_flights",
+          "unplaced_flight_hours",
+          "loaded_flight_hours",
+          "unresolved_part_names",
+          "estimated_downtime_orders",
+          "unknown_downtime_orders"
+        ],
+        "title": "DataGaps"
+      },
+      "Downtime": {
+        "properties": {
+          "total_hours": {
+            "type": "number",
+            "title": "Total Hours"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/DowntimeDriver"
+            },
+            "type": "array",
+            "title": "Drivers"
+          },
+          "recurring_failures": {
+            "items": {
+              "$ref": "#/components/schemas/RecurringFailure"
+            },
+            "type": "array",
+            "title": "Recurring Failures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_hours",
+          "drivers",
+          "recurring_failures"
+        ],
+        "title": "Downtime"
+      },
+      "DowntimeDriver": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "hours_lost": {
+            "type": "number",
+            "title": "Hours Lost"
+          },
+          "work_orders": {
+            "type": "integer",
+            "title": "Work Orders"
+          },
+          "aircraft": {
+            "type": "integer",
+            "title": "Aircraft"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "hours_lost",
+          "work_orders",
+          "aircraft"
+        ],
+        "title": "DowntimeDriver"
+      },
+      "Fleet": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "aircraft": {
+            "items": {
+              "$ref": "#/components/schemas/AircraftSummary"
+            },
+            "type": "array",
+            "title": "Aircraft"
+          },
+          "unplaced_open_work_orders": {
+            "type": "integer",
+            "title": "Unplaced Open Work Orders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "aircraft",
+          "unplaced_open_work_orders"
+        ],
+        "title": "Fleet"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HistoryEvent": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "repair",
+              "inspection"
+            ],
+            "title": "Kind"
+          },
+          "work_order_number": {
+            "type": "integer",
+            "title": "Work Order Number"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "NMC",
+              "PMC"
+            ],
+            "title": "Impact"
+          },
+          "opened_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Opened On"
+          },
+          "closed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closed On"
+          },
+          "hours_down": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours Down"
+          },
+          "hours_down_is_estimate": {
+            "type": "boolean",
+            "title": "Hours Down Is Estimate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "work_order_number",
+          "title",
+          "condition",
+          "impact",
+          "opened_on",
+          "closed_on",
+          "hours_down",
+          "hours_down_is_estimate"
+        ],
+        "title": "HistoryEvent"
+      },
+      "InspectionDue": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "hours_left": {
+            "type": "number",
+            "title": "Hours Left"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "hours_left"
+        ],
+        "title": "InspectionDue"
+      },
+      "IssuePart": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "bin": {
+            "type": "string",
+            "title": "Bin"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "bin",
+          "quantity"
+        ],
+        "title": "IssuePart"
+      },
+      "MonthlyHours": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date",
+            "title": "Month"
+          },
+          "hours": {
+            "type": "number",
+            "title": "Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "hours"
+        ],
+        "title": "MonthlyHours"
+      },
+      "OpenWorkOrder": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "tail": {
+            "type": "string",
+            "title": "Tail"
+          },
+          "work_type": {
+            "type": "string",
+            "title": "Work Type"
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "NMC",
+              "PMC"
+            ],
+            "title": "Impact"
+          },
+          "opened_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Opened On"
+          },
+          "days_open": {
+            "type": "integer",
+            "title": "Days Open"
+          },
+          "part_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Text"
+          },
+          "part_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Number"
+          },
+          "part_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Name"
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "quantity_needed": {
+            "type": "integer",
+            "title": "Quantity Needed"
+          },
+          "quantity_issued": {
+            "type": "integer",
+            "title": "Quantity Issued"
+          },
+          "quantity_available": {
+            "type": "integer",
+            "title": "Quantity Available"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "in inspection",
+              "part not identified",
+              "ready to install",
+              "part in stock",
+              "out of stock"
+            ],
+            "title": "Stage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "tail",
+          "work_type",
+          "impact",
+          "opened_on",
+          "days_open",
+          "part_text",
+          "part_number",
+          "part_name",
+          "condition",
+          "quantity_needed",
+          "quantity_issued",
+          "quantity_available",
+          "stage"
+        ],
+        "title": "OpenWorkOrder"
+      },
+      "RecurringFailure": {
+        "properties": {
+          "tail": {
+            "type": "string",
+            "title": "Tail"
+          },
+          "part_number": {
+            "type": "string",
+            "title": "Part Number"
+          },
+          "part_name": {
+            "type": "string",
+            "title": "Part Name"
+          },
+          "failures": {
+            "type": "integer",
+            "title": "Failures"
+          },
+          "hours_lost": {
+            "type": "number",
+            "title": "Hours Lost"
+          },
+          "last_failed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Failed On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tail",
+          "part_number",
+          "part_name",
+          "failures",
+          "hours_lost",
+          "last_failed_on"
+        ],
+        "title": "RecurringFailure"
+      },
+      "StockBin": {
+        "properties": {
+          "bin": {
+            "type": "string",
+            "title": "Bin"
+          },
+          "part_number": {
+            "type": "string",
+            "title": "Part Number"
+          },
+          "available": {
+            "type": "integer",
+            "title": "Available"
+          },
+          "counted_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bin",
+          "part_number",
+          "available",
+          "counted_on"
+        ],
+        "title": "StockBin"
+      },
+      "UnplacedWorkOrder": {
+        "properties": {
+          "work_order": {
+            "type": "string",
+            "title": "Work Order"
+          },
+          "aircraft_text": {
+            "type": "string",
+            "title": "Aircraft Text"
+          },
+          "part_text": {
+            "type": "string",
+            "title": "Part Text"
+          },
+          "impact": {
+            "type": "string",
+            "title": "Impact"
+          },
+          "opened": {
+            "type": "string",
+            "title": "Opened"
+          }
+        },
+        "type": "object",
+        "required": [
+          "work_order",
+          "aircraft_text",
+          "part_text",
+          "impact",
+          "opened"
+        ],
+        "title": "UnplacedWorkOrder"
+      },
+      "UnresolvedName": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "times_seen": {
+            "type": "integer",
+            "title": "Times Seen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "times_seen"
+        ],
+        "title": "UnresolvedName"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
