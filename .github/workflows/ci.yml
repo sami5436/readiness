@@ -44,6 +44,11 @@ jobs:
 
   web:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+      DATABASE_URL: postgresql://postgres@localhost:5432/readiness
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -67,6 +72,15 @@ jobs:
         working-directory: web
       - name: Check that the TypeScript types match the API
         run: |
-          python -m venv .venv && .venv/bin/pip install -e api
+          python -m venv .venv && .venv/bin/pip install -e pipeline -e api uvicorn
           make types
           git diff --exit-code web/openapi.json web/src/api/schema.d.ts
+      - name: Build a database for the browser tests
+        run: .venv/bin/python -m readiness run --sample
+      - run: pnpm test
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results
+          path: web/test-results
