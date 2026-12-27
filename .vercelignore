@@ -1,0 +1,10 @@
+.env*
+.venv
+data
+db
+docs
+pipeline
+api/tests
+web/browser-tests
+web/node_modules
+web/dist

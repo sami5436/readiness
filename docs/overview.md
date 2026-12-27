@@ -48,7 +48,7 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 | M1 | Data pipeline and database | Done |
 | M2 | Web app: status board, aircraft pages, downtime, issuing parts | Done |
 | M3 | Question box that answers from the data, with a scored test set | Not started |
-| M4 | One-command setup, deployment, demo video | Not started |
+| M4 | One-command setup, scored tests in CI, demo video | Not started |
 
 ## Read next
 
@@ -57,6 +57,7 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 - [data-model.md](data-model.md) explains the final tables and how they connect.
 - [api.md](api.md) explains how the web app reads and changes data.
 - [web-app.md](web-app.md) explains the pages and why they look the way they do.
+- [deployment.md](deployment.md) explains how the live site runs.
 - [cleaning.md](cleaning.md) explains how messy values become usable ones.
 - [matching.md](matching.md) explains how different names are matched to one real part.
 - [synthetic-data.md](synthetic-data.md) explains how the fake squadron is made.
