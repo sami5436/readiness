@@ -4,7 +4,6 @@ import csv
 from pathlib import Path
 
 from readiness.config import FAA_DIR
-from readiness.ingest.sources import FAA_REPORTS
 
 FAA_SAMPLE = FAA_DIR / "sample-2025.csv"
 KEEP_EVERY = 100
@@ -15,9 +14,8 @@ def make_sample(faa_file: Path) -> Path:
         faa_file.open(encoding="utf-8-sig", newline="") as source,
         FAA_SAMPLE.open("w", newline="") as sample,
     ):
-        writer = csv.DictWriter(
-            sample, list(FAA_REPORTS.columns), extrasaction="ignore", lineterminator="\n"
-        )
+        reader = csv.DictReader(source)
+        writer = csv.DictWriter(sample, reader.fieldnames or [], lineterminator="\n")
         writer.writeheader()
-        writer.writerows(row for i, row in enumerate(csv.DictReader(source)) if i % KEEP_EVERY == 0)
+        writer.writerows(row for i, row in enumerate(reader) if i % KEEP_EVERY == 0)
     return FAA_SAMPLE
