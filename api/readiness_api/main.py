@@ -1,0 +1,12 @@
+"""The API application. Every route lives under /api."""
+
+from fastapi import APIRouter, FastAPI
+
+from readiness_api import downtime, fleet, gaps
+
+app = FastAPI(title="Readiness API", docs_url="/api/docs", openapi_url="/api/openapi.json")
+
+api = APIRouter(prefix="/api")
+for module in (fleet, downtime, gaps):
+    api.include_router(module.router)
+app.include_router(api)
