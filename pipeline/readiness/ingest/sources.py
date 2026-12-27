@@ -7,6 +7,8 @@ from dataclasses import dataclass
 class Source:
     name: str  # also the raw table name
     columns: dict[str, str]  # column title in the file -> column name in Postgres
+    # When set, also store a hash of every column in the file except these.
+    fingerprint_except: frozenset[str] = frozenset()
 
 
 FLEET_ROSTER = Source(
@@ -72,6 +74,8 @@ FAA_REPORTS = Source(
         "PartCondition": "part_condition",
         "Discrepancy": "discrepancy",
     },
+    # These differ between two filings of the same report.
+    fingerprint_except=frozenset({"OperatorControlNumber", "SubmissionDate"}),
 )
 
 SYNTHETIC_SOURCES = (FLEET_ROSTER, WORK_ORDERS, PARTS_INVENTORY, FLIGHT_LOG)

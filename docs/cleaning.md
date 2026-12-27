@@ -46,9 +46,13 @@ The same record is often typed twice with different spelling, so comparing whole
 | Work orders | Work order number |
 | Inventory | Bin |
 | Flight log | Aircraft, date and departure time |
-| FAA reports | Every value except the report number |
+| FAA reports | All 76 columns except the report number and filing date |
 
 It keeps the row with the fewest missing values. On a tie, it keeps the first.
+
+### A bug the real data found
+
+The first version compared FAA reports on date, system, model, part and description. It removed 256 reports. Comparing every column finds only 143. The other 113 were real failures: airlines often file one report per part and paste the same description into each one.
 
 ## FAA model codes
 
