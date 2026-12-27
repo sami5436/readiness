@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readiness"
+version = "0.1.0"
+description = "Ingests, cleans and joins squadron maintenance data into Postgres"
+requires-python = ">=3.14"
+dependencies = [
+    "psycopg[binary]>=3.3,<4",
+    "rapidfuzz>=4.0,<5",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=2.5,<3", "pytest>=9.2,<10", "ruff>=0.17,<0.18"]
+
+[tool.setuptools.packages.find]
+include = ["readiness*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+packages = ["readiness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
