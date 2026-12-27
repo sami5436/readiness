@@ -45,7 +45,7 @@ The squadron is fictional. The FAA reports describe real airline aircraft, so th
 
 | Milestone | What it adds | State |
 | --- | --- | --- |
-| M1 | Data pipeline and database | In progress |
+| M1 | Data pipeline and database | Done |
 | M2 | Web app: status board, aircraft pages, assigning parts | Not started |
 | M3 | Question box that answers from the data, with a scored test set | Not started |
 | M4 | One-command setup, deployment, demo video | Not started |
