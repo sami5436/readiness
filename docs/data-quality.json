@@ -1,0 +1,131 @@
+{
+  "rows": {
+    "fleet_roster": {
+      "ingested": 43,
+      "loaded": 40,
+      "duplicate": 3,
+      "quarantined": 0,
+      "out of scope": 0
+    },
+    "work_orders": {
+      "ingested": 815,
+      "loaded": 740,
+      "duplicate": 38,
+      "quarantined": 37,
+      "out of scope": 0
+    },
+    "parts_inventory": {
+      "ingested": 94,
+      "loaded": 89,
+      "duplicate": 4,
+      "quarantined": 1,
+      "out of scope": 0
+    },
+    "flight_log": {
+      "ingested": 4362,
+      "loaded": 4222,
+      "duplicate": 93,
+      "quarantined": 47,
+      "out of scope": 0
+    },
+    "faa_reports": {
+      "ingested": 67655,
+      "loaded": 20455,
+      "duplicate": 143,
+      "quarantined": 0,
+      "out of scope": 47057
+    }
+  },
+  "matches": [
+    {
+      "source": "faa_reports",
+      "entity": "part",
+      "values": 20455,
+      "matched": 7447,
+      "unresolved": 13008
+    },
+    {
+      "source": "flight_log",
+      "entity": "aircraft",
+      "values": 4269,
+      "matched": 4222,
+      "unresolved": 47,
+      "correct": 4222,
+      "wrong": 0,
+      "missed": 47,
+      "precision": 1.0,
+      "recall": 0.989
+    },
+    {
+      "source": "parts_inventory",
+      "entity": "part",
+      "values": 90,
+      "matched": 89,
+      "unresolved": 1,
+      "correct": 89,
+      "wrong": 0,
+      "missed": 1,
+      "precision": 1.0,
+      "recall": 0.9889
+    },
+    {
+      "source": "work_orders",
+      "entity": "aircraft",
+      "values": 777,
+      "matched": 749,
+      "unresolved": 28,
+      "correct": 749,
+      "wrong": 0,
+      "missed": 28,
+      "precision": 1.0,
+      "recall": 0.964
+    },
+    {
+      "source": "work_orders",
+      "entity": "part",
+      "values": 611,
+      "matched": 539,
+      "unresolved": 72,
+      "correct": 539,
+      "wrong": 0,
+      "missed": 72,
+      "precision": 1.0,
+      "recall": 0.8822
+    }
+  ],
+  "duplicates": {
+    "fleet_roster": {
+      "correct": 3,
+      "wrong": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "work_orders": {
+      "correct": 38,
+      "wrong": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "parts_inventory": {
+      "correct": 4,
+      "wrong": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "flight_log": {
+      "correct": 93,
+      "wrong": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "gaps": {
+    "open_work_orders_without_an_aircraft": 1,
+    "flight_hours_without_an_aircraft": 136.7,
+    "flight_hours_loaded": 13638.2
+  }
+}
