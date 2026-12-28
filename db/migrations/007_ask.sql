@@ -36,6 +36,7 @@ JOIN ops.aircraft USING (tail);
 
 COMMENT ON VIEW ask.open_work_order IS
     'Unfinished repairs and inspections, and what each one is waiting for.';
+COMMENT ON COLUMN ask.open_work_order.number IS 'Work order number. Name it work_order_number.';
 COMMENT ON COLUMN ask.open_work_order.kind IS '''repair'' or ''inspection''.';
 COMMENT ON COLUMN ask.open_work_order.grounds_aircraft IS
     'True if the aircraft may not fly until this is finished.';
@@ -61,6 +62,7 @@ LEFT JOIN app.repair_completion AS completion ON completion.work_order_number = 
 
 COMMENT ON VIEW ask.repair IS
     'Every part failure on squadron aircraft and its repair, open or finished, since 2025-01-01. Use this for downtime and for how often parts fail.';
+COMMENT ON COLUMN ask.repair.number IS 'Work order number. Name it work_order_number.';
 COMMENT ON COLUMN ask.repair.part_name IS
     'Catalog name in capitals. Null if nobody could identify the part.';
 COMMENT ON COLUMN ask.repair.condition IS
