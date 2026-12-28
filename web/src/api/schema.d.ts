@@ -152,6 +152,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask */
+        post: operations["ask_api_questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -210,6 +227,21 @@ export interface components {
             next_inspection: components["schemas"]["InspectionDue"] | null;
             /** Open Work Orders */
             open_work_orders: components["schemas"]["OpenWorkOrder"][];
+        };
+        /** Answer */
+        Answer: {
+            /** Question */
+            question: string;
+            /** Note */
+            note: string;
+            /** Sql */
+            sql: string | null;
+            /** Columns */
+            columns: string[];
+            /** Rows */
+            rows: (string | number | boolean | null)[][];
+            /** Truncated */
+            truncated: boolean;
         };
         /** DataGaps */
         DataGaps: {
@@ -363,6 +395,11 @@ export interface components {
              * @enum {string}
              */
             stage: "in inspection" | "part not identified" | "ready to install" | "part in stock" | "out of stock";
+        };
+        /** Question */
+        Question: {
+            /** Question */
+            question: string;
         };
         /** RecurringFailure */
         RecurringFailure: {
@@ -647,6 +684,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    ask_api_questions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Question"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Answer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
