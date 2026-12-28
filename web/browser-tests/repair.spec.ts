@@ -20,6 +20,7 @@ test('every page opens without an error', async ({ page }) => {
     '/': 'aircraft are mission capable',
     '/aircraft/RD-119': 'RD-119',
     '/downtime': 'hours on the ground',
+    '/ask': 'Ask the records',
     '/gaps': 'What the records cannot tell you',
     '/nowhere': 'There is no page here',
   }
@@ -73,7 +74,7 @@ test('the dialog explains when someone else took the last part', async ({ page, 
 
 test('no page scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const path of ['/', '/aircraft/RD-119', '/downtime', '/gaps']) {
+  for (const path of ['/', '/aircraft/RD-119', '/downtime', '/ask', '/gaps']) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
