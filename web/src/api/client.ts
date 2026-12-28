@@ -7,7 +7,16 @@ export async function get<T>(path: string): Promise<T> {
 }
 
 export async function post(path: string, body?: unknown): Promise<void> {
-  await request(path, {
+  await send(path, body)
+}
+
+/** A question goes in a POST body, but it only reads, so its answer comes back. */
+export async function postForAnswer<T>(path: string, body: unknown): Promise<T> {
+  return (await send(path, body)).json()
+}
+
+function send(path: string, body?: unknown): Promise<Response> {
+  return request(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),

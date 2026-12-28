@@ -5,6 +5,7 @@ type Schemas = components['schemas']
 
 export type AircraftDetail = Schemas['AircraftDetail']
 export type AircraftSummary = Schemas['AircraftSummary']
+export type Answer = Schemas['Answer']
 export type DataGaps = Schemas['DataGaps']
 export type Downtime = Schemas['Downtime']
 export type DowntimeDriver = Schemas['DowntimeDriver']

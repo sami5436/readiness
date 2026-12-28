@@ -1,7 +1,7 @@
 // React Query keeps server data in one cache, so every page shows the same numbers.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { get, post } from './client'
-import type { AircraftDetail, DataGaps, Downtime, Fleet, IssuePart, StockBin } from './types'
+import { get, post, postForAnswer } from './client'
+import type { AircraftDetail, Answer, DataGaps, Downtime, Fleet, IssuePart, StockBin } from './types'
 
 export type DowntimeGrouping = 'part' | 'condition' | 'base'
 
@@ -22,6 +22,14 @@ export const useDowntime = (by: DowntimeGrouping) =>
 
 export const useDataGaps = () =>
   useQuery({ queryKey: ['data-gaps'], queryFn: () => get<DataGaps>('/data-gaps') })
+
+export const useAnswer = (question: string) =>
+  useQuery({
+    queryKey: ['answer', question],
+    queryFn: () => postForAnswer<Answer>('/questions', { question }),
+    retry: false, // each try can use up one of the model's free requests
+    refetchOnWindowFocus: false,
+  })
 
 export const useStockForOrder = (order: number) =>
   useQuery({
