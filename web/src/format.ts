@@ -49,3 +49,23 @@ export function orderProgress(order: OpenWorkOrder): string {
       return `Needs ${missing}, ${order.quantity_available || 'none'} in stock`
   }
 }
+
+/** "hours_lost" becomes "Hours lost". */
+export const columnLabel = (name: string) =>
+  name.charAt(0).toUpperCase() + name.slice(1).replaceAll('_', ' ')
+
+/** Show one value from an answer whose columns are not known ahead of time. */
+export function formatCell(
+  value: string | number | boolean | null,
+  column: string,
+  decimal = false,
+): string {
+  if (value === null) return 'Not recorded'
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No'
+  if (typeof value === 'number') {
+    // A work order number is a name, so it gets no comma.
+    if (/number|year/.test(column)) return String(value)
+    return decimal || !Number.isInteger(value) ? formatHours(value) : formatWhole(value)
+  }
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatDate(value) : value
+}
