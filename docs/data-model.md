@@ -76,6 +76,10 @@ Views combine the two sides into the current picture:
 - `app.inspection_due` gives the flight hours left before each inspection.
 - `app.aircraft_status` gives each aircraft one status.
 
+## What the question box can read
+
+The `ask` schema holds eight views with plain names, such as `ask.repair` and `ask.stock`. Each one has a comment in the database that says what it means, and the API sends those comments to the model. `app.saved_question` keeps the query written for each question.
+
 ## How an aircraft gets its status
 
 The worst problem decides.

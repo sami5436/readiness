@@ -31,7 +31,7 @@ officer can query, and it reports what it could not match instead of hiding it.
 
 ## Status
 
-Milestones 1 and 2 of 4 are done: the data pipeline, the database, the API and the web app, all live. The question box comes next.
+Milestones 1 and 2 of 4 are done and live: the data pipeline, the database, the API and the web app. The question box is built and waits for its first scored run.
 
 ## Architecture
 
@@ -58,7 +58,9 @@ flowchart LR
     ops --> api["FastAPI"]
     api <--> app[("app<br/>people's actions")]
     api <--> web["React web app"]
-    ops -.-> agent["Question box<br/>M3"]
+    ops --> ask[("ask<br/>views for the model")]
+    ask --> api
+    api <-->|"question in, query out"| model["Language model"]
 ```
 
 ## Ontology
@@ -109,6 +111,16 @@ How to read them:
 - I wrote both the generated mess and the matcher. Expect lower scores on a real customer's data.
 - The FAA data has no answer key, so its accuracy is not measured. Most unresolved FAA names are structural items, such as `ANGLE`, that are not in the 65-part catalog.
 
+## Question box accuracy
+
+The question box turns plain words into a database query. The model never sees the results, so every number comes from Postgres. [docs/question-box.md](docs/question-box.md) explains how it works and how a bad query is stopped.
+
+`make eval` asks 48 questions and compares each answer with a reference query written by hand. Seven of them have no answer in the records, and the only right reply is to decline.
+
+<!-- questions:start -->
+Not scored yet.
+<!-- questions:end -->
+
 ## Data sources
 
 | Source | Origin |
@@ -131,6 +143,7 @@ make run     # builds the database and prints the quality report
 make api     # starts the API on port 8000
 make web     # starts the web app on port 5173, in a second terminal
 make check   # lint, types and tests
+make eval    # scores the question box, needs MODEL_API_KEY in .env
 ```
 
 To use another database, set `DATABASE_URL`.
@@ -142,6 +155,7 @@ To use another database, set `DATABASE_URL`.
 - **Rebuild everything on each run.** It takes a few seconds and cannot drift. It would not suit a source with millions of rows a day.
 - **One shared demo, no logins.** Anyone with the link can issue a part, and anyone can reset the demo. The API's database login can read the squadron's records but cannot change them. A real deployment needs accounts and a record of who did what.
 - **Vercel Services is in beta.** It deploys the web app and the Python API together at one address. If it changes, each part can move to its own project.
+- **One model call per question.** A model that explores the database in steps could handle harder questions, but it would use several times the calls. One call fits a free plan and is easy to check.
 - **Generated squadron data.** Real squadron records are not public. Generating them gave me an answer key, but it makes the scores kinder than real life.
 - **NTSB data left out.** It covers accidents, not maintenance, so it does not help answer the officer's three questions.
 
