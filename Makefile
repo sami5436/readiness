@@ -1,4 +1,8 @@
-.PHONY: setup data run api web types check check-pipeline check-api check-web format
+# A git-ignored .env file can hold MODEL_API_KEY.
+-include .env
+export
+
+.PHONY: setup data run api web types eval check check-pipeline check-api check-web format
 
 BIN := $(CURDIR)/.venv/bin
 
@@ -23,6 +27,10 @@ web:
 types:
 	$(BIN)/python -c "import json; from readiness_api.main import app; print(json.dumps(app.openapi(), indent=2))" > web/openapi.json
 	cd web && pnpm types
+
+# Ask the scored questions and write the accuracy into the README. Needs MODEL_API_KEY.
+eval:
+	$(BIN)/python api/evaluation/run.py
 
 check: check-pipeline check-api check-web
 

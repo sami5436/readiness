@@ -127,3 +127,12 @@ class StockBin(BaseModel):
     part_number: str
     available: int
     counted_on: date | None
+
+
+class Answer(BaseModel):
+    question: str
+    note: str  # what the query counts, or why the records cannot answer
+    sql: str | None  # missing when the records cannot answer
+    columns: list[str]
+    rows: list[list[str | int | float | bool | None]]
+    truncated: bool

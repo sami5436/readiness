@@ -5,6 +5,7 @@ db
 docs
 pipeline
 api/tests
+api/evaluation
 web/browser-tests
 web/node_modules
 web/dist
