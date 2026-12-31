@@ -22,6 +22,8 @@ flowchart LR
 
 `db/api_role.sql` creates the second one. A bug in the API cannot change or delete the squadron's records, because Postgres refuses.
 
+The API's login can also step down to `readiness_question`, a role that reads only the question box views. Queries written by the model run as that role.
+
 Neither password is in this repository. The live API reads its connection string from a Vercel environment variable.
 
 ## Release a change
@@ -35,6 +37,10 @@ A release does not run the pipeline. To load new data, or to apply a new file in
 ```sh
 DATABASE_URL="$OWNER_URL" make run
 ```
+
+If the migration adds something the API writes, run `db/api_role.sql` again. It is safe to repeat.
+
+The question box needs `MODEL_API_KEY` in the Vercel environment. Without it, the rest of the site works and the Ask page says it is not connected.
 
 ## Link previews
 

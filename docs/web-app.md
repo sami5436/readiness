@@ -9,6 +9,7 @@ Folder: `web/`. Start it with `make api` and `make web`, then open `http://local
 | Status board | Which aircraft can fly today, and why not the others? |
 | Aircraft | What has happened to this one, and what is due next? |
 | Downtime | Which parts and failure types cost the most time? |
+| Ask | Anything else the records can answer |
 | Data gaps | What is missing from the other pages? |
 
 ## Fixing an aircraft

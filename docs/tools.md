@@ -36,6 +36,16 @@ Turns Python functions into web addresses. The type hints on each function defin
 
 **Why not Flask?** Flask is older and smaller, but you would write the input checks and the documentation by hand.
 
+## Groq and gpt-oss-120b
+
+Groq is a company that runs open language models and has a free plan. `gpt-oss-120b` is the model. Together they turn a question into SQL.
+
+The code uses a request format that many providers share, so moving to another one means changing `MODEL_API_KEY`, `MODEL_BASE_URL` and `MODEL_NAME`. Groq is not the same as Grok, the model from xAI, which has no free plan.
+
+## httpx2
+
+Sends the request to the model. It is a Python library for calling web addresses.
+
 ## React and TypeScript
 
 React builds the screen from small functions called components. When the data changes, React works out which parts of the screen to update.

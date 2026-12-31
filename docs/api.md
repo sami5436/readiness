@@ -13,6 +13,7 @@ It is built with FastAPI, a Python library that turns a function into a web addr
 | `GET /api/downtime?by=part` | Lost hours ranked by part, condition or base |
 | `GET /api/data-gaps` | What the data cannot say |
 | `GET /api/work-orders/769/stock` | The bins that hold the part one order needs |
+| `POST /api/questions` | An answer to a question in plain words. See [question-box.md](question-box.md). |
 
 ## Acting
 
