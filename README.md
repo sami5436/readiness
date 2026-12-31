@@ -31,7 +31,7 @@ officer can query, and it reports what it could not match instead of hiding it.
 
 ## Status
 
-Milestones 1 and 2 of 4 are done and live: the data pipeline, the database, the API and the web app. The question box is built and waits for its first scored run.
+Milestones 1 and 2 of 4 are done and live: the data pipeline, the database, the API and the web app. The question box is built and scored, but not live yet.
 
 ## Architecture
 
@@ -118,7 +118,20 @@ The question box turns plain words into a database query. The model never sees t
 `make eval` asks 48 questions and compares each answer with a reference query written by hand. Seven of them have no answer in the records, and the only right reply is to decline.
 
 <!-- questions:start -->
-Not scored yet.
+Model: `openai/gpt-oss-120b`. Accuracy: **94%**.
+
+| Topic | Correct | Questions |
+| --- | ---: | ---: |
+| Fleet | 8 | 8 |
+| Inspections | 5 | 5 |
+| Open work | 6 | 6 |
+| Downtime | 6 | 7 |
+| Failures | 5 | 6 |
+| Flights | 4 | 4 |
+| Stock | 2 | 3 |
+| Airlines | 2 | 2 |
+| Must decline | 7 | 7 |
+| **All** | **45** | **48** |
 <!-- questions:end -->
 
 ## Data sources
